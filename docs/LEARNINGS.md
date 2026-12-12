@@ -38,3 +38,12 @@ Read & saved from:
 - Toast API in lib: `CUTE.toast(el, msg, ms)` — element first. Error "Cannot create property 'textContent' on string" when called as C.toast('msg').
 - Autopilot: pointer-drag toward nearest falling non-bomb fruit; score 27 in 13s with 3 live hearts.
 - Debug hook: `window.CUTE._debugCatch()` exposes fruit positions; needed by headless tests.
+
+## Memory-Match — 2026-12-12
+- Level config: pairs = 6+min(6,n-1) (L1:6 pairs/4x2, L7+:12 pairs/6x4); moves = pairs*3 + 8; grid arranged by pair count.
+- State: idle → picking → compare → resolve. Both flips happen BEFORE moves decrement; decrement once on the second pick.
+- On match: both tiles flip-state 'matched' (aura in render), pop=1 scale animation, +120 + combo-ish bonus, burst on both tiles.
+- Mismatch: wobble=1 on both, missFlash red overlay (missFlash decays), flip back after 250ms.
+- Click detection: canvas rect → canvas coords → grid lookup by (col,row); ignore clicks on back-state tiles only.
+- Debug hook: `window.CUTE._debugMM()` exposes {mode, level, score, moves, pairsLeft, tiles[{pair,state}]}.
+- Headless test: autopilot computes tile rects from shared game.js geometry (pad=60, size=min(960-120,600-104)=496) and clicks matching backs — verified 810 points, 3 stars, mode 'complete'.
