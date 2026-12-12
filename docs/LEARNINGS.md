@@ -61,3 +61,16 @@ Read & saved from:
 - Input: canvas pointerdown + Space/Enter.
 - 100ms window → Perfect/Good/Miss; combo increases bonus points.
 - See LEARNINGS.md 'rhythm timing game' template for details.
+
+## Sweet-Beat — 2026-12-12
+- Target ring at TARGET_R=116px, expanding ring from 0 to TARGET_R*1.9; on tap classify by |ringR - TARGET_R|:
+  - PERFECT ≤ 15px → 30 pts × multiplier
+  - GOOD ≤ 30px → 20 pts
+  - HIT ≤ 46px → 12 pts
+  - else MISS (miss also when ringT ≥ 0.95 — ring reaches end of window)
+- Combo increments on every hit (Perfect/Good/Hit); multiplier = 1 + min(combo-1, 12) * 0.12.
+- 3 hearts; miss = heart loss + combo reset + shake.
+- Result text fade-in/fade-out + burst particles at center.
+- Level: +1 every 60 pts (60 * (level-1)); period shrinks to 0.95s minimum.
+- Debug hook: `window.CUTE._debugBeat()` exposes {mode, score, best, lives, level, combo, ringT, period}.
+- Autopilot test (point clicks when err ≤ 15): 528 score at combo ×11, level 9, 3 hearts intact.
