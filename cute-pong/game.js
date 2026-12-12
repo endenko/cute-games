@@ -203,10 +203,14 @@ let aiErrorSeed = 0;
     // moon
     ctx.save();
     ctx.shadowColor = 'rgba(255,240,220,.5)'; ctx.shadowBlur = 36;
-    ctx.fillStyle = '#fff1d6';
+    const pongMoon = ctx.createRadialGradient(W - 130, 130, 6, W - 130, 130, 32);
+    pongMoon.addColorStop(0, '#fff7e6'); pongMoon.addColorStop(1, '#eedcbe');
+    ctx.fillStyle = pongMoon;
     ctx.beginPath(); ctx.arc(W - 130, 130, 32, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
     ctx.fillStyle = '#f0d9b8';
     ctx.beginPath(); ctx.arc(W - 142, 124, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 118, 142, 4.5, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
 
     // center dashed line
@@ -220,7 +224,7 @@ let aiErrorSeed = 0;
     ctx.restore();
 
     // center sparkle motif
-    C.sparkle(ctx, W / 2, H / 2, 14, 'rgba(255,255,255,.45)');
+    C.sparkle(ctx, W / 2, H / 2, 15, 'rgba(255,255,255,.5)');
 
     // AI paddle
     drawPaddle(ai.x, AI_Y, '#a5b4fc', '#4c4088');
@@ -234,11 +238,7 @@ let aiErrorSeed = 0;
     C.drawParticles(ctx, particles);
 
     // vignette
-    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.42, W / 2, H / 2, H * 0.95);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(14,7,32,.42)');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, W, H);
+    C.vignette(ctx, W, H, 0.42);
 
     if (shake > 0) {
       ctx.fillStyle = `rgba(255,90,118,${shake * 0.12})`;
@@ -274,6 +274,13 @@ let aiErrorSeed = 0;
       ctx.beginPath(); ctx.arc(ball.x - ball.vx * 0.003 * i, ball.y - ball.vy * 0.003 * i, ball.r * (1 - tt * 0.7), 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
+
+    // aura ring
+    ctx.save();
+    ctx.globalAlpha = 0.35 + Math.sin(t * 4) * 0.12;
+    ctx.strokeStyle = '#ffd6a0'; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r + 8 + Math.sin(t * 3) * 2.5, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
 
     // ball
     ctx.shadowColor = 'rgba(255,160,200,.85)'; ctx.shadowBlur = 22;

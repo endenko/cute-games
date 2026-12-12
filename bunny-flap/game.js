@@ -5,7 +5,7 @@
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
   const W = 960, H = 600;
 
-  let canvas, ctx, state, bunny, clouds, farHills, ridgeRocks, particles, t;
+  let canvas, ctx, state, bunny, clouds, farHills, ridgeRocks, particles, t = 0;
   let score = 0, best = 0, hearts = 3;
   let towers = [];
   let distance = 0, lastTowerX = 0;
@@ -209,12 +209,16 @@
       C.fluff(ctx, c.x, c.y, c.s, '#ffffff');
     }
     ctx.globalAlpha = 1;
-    // moon
+    // moon (with soft ring)
     ctx.save();
+    C.aura(ctx, W - 170, 130, 58, 'rgba(255,240,220,.32)');
     ctx.shadowColor = 'rgba(255,240,220,.5)'; ctx.shadowBlur = 40;
-    ctx.fillStyle = '#fff1d6';
+    const bfMoon = ctx.createRadialGradient(W - 170, 130, 10, W - 170, 130, 46);
+    bfMoon.addColorStop(0, '#fff7e6'); bfMoon.addColorStop(1, '#f0dcae');
+    ctx.fillStyle = bfMoon;
     ctx.beginPath(); ctx.arc(W - 170, 130, 46, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#f0d9b8';
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#e6cda3';
     ctx.beginPath(); ctx.arc(W - 186, 122, 8, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(W - 154, 148, 6, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
@@ -256,16 +260,33 @@
     }
     ctx.fillStyle = '#ffe9f0';
     ctx.fillRect(0, GROUND - 3, W, 4);
+    // foreground tufts and tiny flowers on the ground
+    ctx.save();
+    for (let x = -((distance * 1.0) % 64); x < W + 64; x += 64) {
+      const seed3 = Math.floor(x * 17) ^ 0x51ab;
+      const r3 = C.rng(seed3);
+      const fy3 = GROUND + 8 + r3() * 40;
+      const fcol = ['#ff8fab', '#ffd25e', '#f9f1ff', '#7ee0c2'][Math.floor(r3() * 4)];
+      const fx = x + 14 + r3() * 30;
+      // stem
+      ctx.strokeStyle = '#8ee8a0'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(fx, fy3 + 10); ctx.quadraticCurveTo(fx + 2, fy3 + 4, fx, fy3); ctx.stroke();
+      // petals
+      for (let j = 0; j < 5; j++) {
+        const a = (j / 5) * Math.PI * 2 + r3();
+        ctx.fillStyle = fcol;
+        ctx.beginPath(); ctx.ellipse(fx + Math.cos(a) * 5.6, fy3 + Math.sin(a) * 5.6, 2.6, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = '#ffe6a8';
+      ctx.beginPath(); ctx.arc(fx, fy3, 2.3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
     // particles
     C.drawParticles(ctx, particles);
     // bunny
     drawBunny();
     // vignette
-    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(10,4,24,.5)');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, W, H);
+    C.vignette(ctx, W, H, 0.5);
   }
 
   const STARS_SKY = Array.from({ length: 40 }, () => ({

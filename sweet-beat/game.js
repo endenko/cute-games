@@ -8,7 +8,7 @@
   let canvas, ctx, state, particles, sparkles;
   let score = 0, best = 0, lives = 3, level = 1, combo = 0;
   let ringT = 0, period = 2.2;
-  let muted = false, toastEl, shake = 0, t;
+  let muted = false, toastEl, shake = 0, t = 0;
   let result = null, resultT = 0;
 
   const CENTER = { x: W / 2, y: H / 2 + 22 };
@@ -130,19 +130,26 @@
 
   // ============== RENDER ==============
   function render() {
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#2c2354');
-    g.addColorStop(0.55, '#54407e');
-    g.addColorStop(1, '#ff9ab5');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-
+    C.sky(ctx, W, H, [
+      { p: 0, c: '#271d52' },
+      { p: 0.45, c: '#45306e' },
+      { p: 0.8, c: '#7c4d80' },
+      { p: 1, c: '#ff9ab5' },
+    ]);
+    // moon
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,240,220,.5)'; ctx.shadowBlur = 36;
+    const mmGrad = ctx.createRadialGradient(W - 190, 105, 8, W - 190, 105, 36);
+    mmGrad.addColorStop(0, '#fff7e6'); mmGrad.addColorStop(1, '#f2ddbb');
+    ctx.fillStyle = mmGrad;
+    ctx.beginPath(); ctx.arc(W - 190, 105, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#e7cda8';
+    ctx.beginPath(); ctx.arc(W - 204, 97, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 177, 117, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
     // sparkles
-    for (const s of sparkles) {
-      ctx.globalAlpha = 0.4 + Math.sin((t + s.phase) * 2.4) * 0.4;
-      C.sparkle(ctx, s.x, s.y, s.s, '#ffffff');
-    }
-    ctx.globalAlpha = 1;
+    C.stars(ctx, sparkles, t);
 
     // target ring (dashed)
     ctx.save();
@@ -173,6 +180,9 @@
       ctx.beginPath(); ctx.arc(CENTER.x, CENTER.y, zone, 0, Math.PI * 2); ctx.stroke();
       ctx.restore();
     }
+
+    // aura ring behind candy
+    C.aura(ctx, CENTER.x, CENTER.y, TARGET_R * 0.62, '#ffd25e');
 
     // center candy
     const candyPulse = 1 + Math.sin(t * 5.5) * 0.08;
@@ -217,11 +227,7 @@
     ctx.restore();
 
     // vignette
-    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.9);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(15,10,32,.42)');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, W, H);
+    C.vignette(ctx, W, H, 0.42);
 
     // particles
     C.drawParticles(ctx, particles);

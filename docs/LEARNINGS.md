@@ -108,3 +108,18 @@ Read & saved from:
 - Session score +1 when ball passes AI top; +1 level every 3 points; lives = 3 hearts.
 - Debug hook: window.CUTE._debugPong() exposes { mode, score, best, hearts, level, combo, ball, player, ai } + _debugPongSet(x) for smooth tracking in tests.
 - Fixed: lib/game.js burst() in options-first form broke all existing games' particle emission; replaced with dispatcher supporting both forms. Toast API: CUTE.toast(el, msg, ms).
+
+## Polish pass — 2026-12-12 (upgrade: 9 games to "kỹ càng" quality)
+- Goal: games felt flat/boring ("kỳ quá") → each game now gets a consistent kawaii upgrade layer.
+- New shared helpers in `lib/art.js` (exported on `CUTE`): `sky(ctx,W,H,stops)` 4-stop gradient, `stars(ctx,list,t)` twinkling starfield, `vignette(ctx,W,H,strength)`, `panel(...)`, `flower(ctx,x,y,s,petal,center)`, `aura(ctx,x,y,r,color)`, `floatingCandies(ctx,list,t)`. NOTE: IIFE must receive the global — `})(typeof window !== 'undefined' ? window : globalThis);` (the first pass broke at runtime with `Cannot read properties of undefined (reading 'CUTE')`).
+- `t` must be initialized in every game (was `undefined` in memory-match/sweet-beat/bunny-flap/bubble-pop at title → `NaN` → `createRadialGradient non-finite` errors). Always init `t = 0` (pattern had `t += dt` with undefined start; only silently no-op'd before because some alpha draws are ignored, but `C.candy` throws).
+- cute-runner: full render() rewrite (4-stop sky, glowing gradient moon + craters, sparkle-wands, 2-layer parallax hills, 2-layer cloud shadow/fluff, dashed scrolling path line, tufts + seeded flowers, vignette, shake flash); drawCat() rewritten (anime golden eyes + whiskers + blush + wag-tail + gradient body + pink inner ears + bell + animated feet); drawObstacle() rewritten (rock shine, cactus ridges, toadstool stripes+spots, spikes).
+- memory-match: moon + floating side-candy decos; FLOATER_CANDIES list positioned in empty margins, alternating left/right (x = 36 + sin wiggle, W-36 for right column), always `alpha 0.5`.
+- bubble-pop: 4-stop sky + moon + corner flowers; vignette via helper.
+- sweet-beat: 4-stop sky + moon + aura ring behind center candy + vignette helper.
+- fruit-garden: 4-stop sky + gradient moon + vignette helper.
+- candy-hop: moon + aura ring behind chibi celebrator in side panel.
+- cute-pong: gradient moon + softer aura ring around ball (sin-breathing ring instead of double circle).
+- bunny-flap: moon aura ring + gradient moon + foreground flowers/tufts on the ground strip (originally flowers were drawn BEFORE the ground fill and were invisible — redone after ground).
+- cute-snake: gradient moon + inner-glow inset panel border + striped body segments with inner dots (polka-dot stripes).
+- Sweep `/tmp/sweep.mjs`: all 9 games OK (load + start, 0 errors). cute-runner autopilot: score 7 / hearts 3 / level 1, 0 errors. cute-snake autopilot: score 111 / hearts 3 / level 2 / combo 5, 0 errors. cute-pong AI: score 1 / hearts 1 (AI-only), 0 errors.

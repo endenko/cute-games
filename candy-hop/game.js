@@ -303,12 +303,24 @@
   function render() {
     ctx.clearRect(0, 0, W, H);
     // backdrop
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#35256b');
-    g.addColorStop(0.55, '#533b86');
-    g.addColorStop(1, '#7a5cb0');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
+    C.sky(ctx, W, H, [
+      { p: 0, c: '#2d1f5e' },
+      { p: 0.48, c: '#4a3179' },
+      { p: 0.82, c: '#654a94' },
+      { p: 1, c: '#7a5cb0' },
+    ]);
+    // moon
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,240,220,.5)'; ctx.shadowBlur = 36;
+    const chMoon = ctx.createRadialGradient(W - 170, 105, 8, W - 170, 105, 40);
+    chMoon.addColorStop(0, '#fff7e6'); chMoon.addColorStop(1, '#f0dcba');
+    ctx.fillStyle = chMoon;
+    ctx.beginPath(); ctx.arc(W - 170, 105, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#e5cda6';
+    ctx.beginPath(); ctx.arc(W - 185, 96, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 159, 116, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
     // distant sparkles
     C.sparkleField(ctx, SPARKS, W, H, anim.t, 0.8);
     // candy-cone sides
@@ -394,6 +406,7 @@
     ctx.restore();
     // chibi celebrator (pose changes with chain)
     const pose = chain > 0 ? 'jump' : 'idle';
+    C.aura(ctx, panelX + panelW / 2, panelY + panelH * 0.34, 52, '#ffd25e');
     C.chibi(ctx, panelX + panelW / 2, panelY + panelH * 0.36, 1.55, {
       hair: '#fff0f8', hairShade: '#e8c9e0', eye: '#3d7bed', hoodie: '#ff6e8e', hoodieDark: '#e0486a',
       hoodieHi: '#ffa2b6', scarf: '#e0486a', pants: '#333c58', boot: '#5c4a86', bootSole: '#efe6ff',

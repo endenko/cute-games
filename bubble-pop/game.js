@@ -6,7 +6,7 @@
   const W = 960, H = 600;
 
   let canvas, ctx, state, bubbles, particles, sparkles;
-  let score = 0, best = 0, lives = 3, level = 1, combo = 0, t;
+  let score = 0, best = 0, lives = 3, level = 1, combo = 0, t = 0;
   let spawnTimer = 0, spawnInterval = 0.9;
   let muted = false, toastEl, shake = 0;
 
@@ -161,23 +161,37 @@
   // ============== RENDER ==============
   function render() {
     // garden-sky bg
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#2a2355');
-    g.addColorStop(0.55, '#5a4085');
-    g.addColorStop(1, '#ff8fb3');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-    // clouds backdrop
-    ctx.globalAlpha = 0.5;
-    C.fluff(ctx, (t * 12) % (W + 300) - 150, 110, 56, '#ffffff');
-    C.fluff(ctx, (t * 18 + 400) % (W + 300) - 150, 220, 40, '#ffffff');
+    C.sky(ctx, W, H, [
+      { p: 0, c: '#241c4e' },
+      { p: 0.45, c: '#432e6e' },
+      { p: 0.78, c: '#8f5178' },
+      { p: 1, c: '#ff8fb3' },
+    ]);
+    // moon
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,240,220,.55)'; ctx.shadowBlur = 40;
+    const moonGrad = ctx.createRadialGradient(W - 210, 116, 8, W - 210, 116, 44);
+    moonGrad.addColorStop(0, '#fff7e6'); moonGrad.addColorStop(1, '#f0d9b8');
+    ctx.fillStyle = moonGrad;
+    ctx.beginPath(); ctx.arc(W - 210, 116, 40, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#e8cfa8';
+    ctx.beginPath(); ctx.arc(W - 226, 104, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 192, 132, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // twinkling stars
+    C.stars(ctx, sparkles, t);
+    // soft clouds backdrop
+    ctx.globalAlpha = 0.4;
+    C.fluff(ctx, (t * 12) % (W + 300) - 150, 112, 64, '#ffffff');
+    ctx.globalAlpha = 0.28;
+    C.fluff(ctx, (t * 18 + 400) % (W + 300) - 150, 236, 46, '#ffffff');
     ctx.globalAlpha = 1;
-    // sparkles
-    for (const s of sparkles) {
-      ctx.globalAlpha = 0.4 + Math.sin((t + s.phase) * 2.4) * 0.4;
-      C.sparkle(ctx, s.x, s.y, s.s, '#ffffff');
-    }
-    ctx.globalAlpha = 1;
+    // gentle flowers in the corners
+    ctx.save();
+    C.flower(ctx, 40, H - 26, 11, '#ff8fab', '#ffe6a8');
+    C.flower(ctx, W - 40, H - 30, 9, '#ffd25e', '#ffffff');
+    ctx.restore();
 
     // bubbles
     for (const b of bubbles) drawBubble(b);
@@ -191,11 +205,7 @@
     }
 
     // vignette
-    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.9);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(15,8,32,.45)');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, W, H);
+    C.vignette(ctx, W, H, 0.45);
   }
 
   function drawBubble(b) {

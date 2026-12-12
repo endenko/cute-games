@@ -5,7 +5,7 @@
   const DPR = Math.min(window.devicePixelRatio || 1, 2);
   const W = 960, H = 600;
 
-  let canvas, ctx, state, tiles, particles, t;
+  let canvas, ctx, state, tiles, particles, t = 0;
   let level = 1, score = 0, best = 0, moves = 20, movesMax = 20;
   let selected = [], phase = 'idle', phaseT = 0, toastEl;
   let muted = false;
@@ -223,18 +223,34 @@
 
   function render() {
     // sky gradient
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#2c2451'); g.addColorStop(0.55, '#4b3a6e'); g.addColorStop(1, '#e8a0c1');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    // sparkles
-    for (const s of SPARKLES) {
-      ctx.globalAlpha = 0.45 + Math.sin((t + s.phase) * 2.2) * 0.4;
-      C.sparkle(ctx, s.x, s.y, s.s, '#ffffff');
-    }
-    ctx.globalAlpha = 1;
+    C.sky(ctx, W, H, [
+      { p: 0, c: '#241c4a' },
+      { p: 0.48, c: '#432e6a' },
+      { p: 0.8, c: '#7a4f86' },
+      { p: 1, c: '#e8a0c1' },
+    ]);
+    // moon + craters
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,240,220,.55)'; ctx.shadowBlur = 40;
+    const moonGrad = ctx.createRadialGradient(W - 190, 110, 8, W - 190, 110, 42);
+    moonGrad.addColorStop(0, '#fff8ea'); moonGrad.addColorStop(1, '#f2ddbb');
+    ctx.fillStyle = moonGrad;
+    ctx.beginPath(); ctx.arc(W - 190, 110, 38, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#e7cda8';
+    ctx.beginPath(); ctx.arc(W - 206, 100, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 178, 124, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    // twinkling stars
+    C.stars(ctx, SPARKLES, t);
+    // floating candies in the empty corners
+    ctx.save();
+    C.floatingCandies(ctx, FLOATER_CANDIES, t);
+    ctx.restore();
 
     // goal line
     drawGrid();
+    C.vignette(ctx, W, H, 0.22);
 
     // miss flash overlay
     if (missFlash > 0) {
@@ -324,6 +340,18 @@
     }
     ctx.restore();
   }
+
+  const FLOATER_CANDIES = Array.from({ length: 8 }, (_, i) => ({
+    x: i < 4 ? 36 + Math.sin(i * 2.3) * 14 : W - 36,
+    y: 100 + i * 56,
+    size: 10 + (i % 3) * 2,
+    color: ['#ff8fab', '#ffd25e', '#7ee0c2', '#a5b4fc'][i % 4],
+    kind: ['pill', 'swirl', 'round', 'heart'][i % 4],
+    speed: 1.1 + (i % 3) * 0.35,
+    phase: i * 1.7,
+    amp: 6 + (i % 3) * 2,
+    alpha: 0.5,
+  }));
 
   const SPARKLES = Array.from({ length: 24 }, () => ({
     x: Math.random() * W, y: Math.random() * H * 0.7, s: 2 + Math.random() * 4, phase: Math.random() * 6.28,

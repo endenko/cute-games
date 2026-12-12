@@ -160,19 +160,26 @@
   // ============== RENDER ==============
   function render() {
     // background: garden gradient
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#2a2e52');
-    g.addColorStop(0.55, '#4b3e73');
-    g.addColorStop(1, '#e8a0a3');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
+    C.sky(ctx, W, H, [
+      { p: 0, c: '#262a52' },
+      { p: 0.5, c: '#453a6e' },
+      { p: 0.82, c: '#8f5f74' },
+      { p: 1, c: '#e8a0a3' },
+    ]);
+    // moon + craters
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,240,220,.55)'; ctx.shadowBlur = 40;
+    const moonGrad = ctx.createRadialGradient(W - 190, 108, 8, W - 190, 108, 40);
+    moonGrad.addColorStop(0, '#fff7e6'); moonGrad.addColorStop(1, '#f2ddbb');
+    ctx.fillStyle = moonGrad;
+    ctx.beginPath(); ctx.arc(W - 190, 108, 36, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = '#e7cda8';
+    ctx.beginPath(); ctx.arc(W - 205, 99, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W - 177, 121, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
     // sky stars / sparkles
-    ctx.globalAlpha = 0.85;
-    for (const s of sparkles) {
-      ctx.globalAlpha = 0.4 + Math.sin((t + s.phase) * 2.4) * 0.4;
-      C.sparkle(ctx, s.x, s.y, s.s, '#ffffff');
-    }
-    ctx.globalAlpha = 1;
+    C.stars(ctx, sparkles, t);
     // distant garden rows (decor)
     drawGarden();
     // ground
@@ -194,11 +201,7 @@
     C.drawParticles(ctx, particles);
 
     // vignette
-    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.4, W / 2, H / 2, H * 0.85);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(12,8,30,.45)');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, W, H);
+    C.vignette(ctx, W, H, 0.42);
   }
 
   function drawGarden() {

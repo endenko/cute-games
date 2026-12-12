@@ -200,13 +200,20 @@
 
   // ============== RENDER ==============
   function render() {
-    // gradient bg
-    const g = ctx.createLinearGradient(0, 0, 0, H);
-    g.addColorStop(0, '#241a3f');
-    g.addColorStop(0.55, '#3a2860');
-    g.addColorStop(1, '#5a3f78');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
+    // sky
+    C.sky(ctx, W, H, [
+      { p: 0, c: '#1a1338' },
+      { p: 0.5, c: '#322054' },
+      { p: 1, c: '#5a3f78' },
+    ]);
+    // moon
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,235,200,.55)'; ctx.shadowBlur = 36;
+    ctx.fillStyle = '#fff1d6';
+    ctx.beginPath(); ctx.arc(W - 130, 116, 34, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f0d9b8';
+    ctx.beginPath(); ctx.arc(W - 142, 108, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
 
     // sparkles in background
     for (const s of sparkles) {
@@ -217,12 +224,18 @@
 
     // board panel
     ctx.save();
-    ctx.shadowColor = 'rgba(20,8,64,.45)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+    ctx.shadowColor = 'rgba(20,8,64,.45)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
     C.rrPath(ctx, 8, 8, W - 16, H - 16, 18);
     const panel = ctx.createLinearGradient(0, 8, 0, H - 8);
-    panel.addColorStop(0, '#efe3f6'); panel.addColorStop(1, '#d8c4ea');
+    panel.addColorStop(0, '#f3e8fa'); panel.addColorStop(1, '#d8c4ea');
     ctx.fillStyle = panel;
     ctx.fill();
+    ctx.restore();
+    // subtle inner glow lines
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,.32)'; ctx.lineWidth = 2;
+    C.rrPath(ctx, 12, 12, W - 24, H - 24, 14);
+    ctx.stroke();
     ctx.restore();
 
     // checker cells (subtle)
@@ -251,11 +264,7 @@
     C.drawParticles(ctx, particles);
 
     // vignette
-    const vg = ctx.createRadialGradient(W / 2, H / 2, H * 0.42, W / 2, H / 2, H * 0.95);
-    vg.addColorStop(0, 'rgba(0,0,0,0)');
-    vg.addColorStop(1, 'rgba(14,7,32,.4)');
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, W, H);
+    C.vignette(ctx, W, H, 0.42);
 
     if (shake > 0) {
       ctx.fillStyle = `rgba(255,120,140,${shake * 0.1})`;
@@ -268,6 +277,8 @@
     const cy = (food.y + 0.5) * CELL;
     const bounce = Math.sin(t * 6 + food.phase) * 3;
     ctx.save();
+    // aura behind food
+    C.aura(ctx, cx, cy + bounce, 18, food.color || '#ffffff');
     ctx.translate(cx, cy + bounce);
 
     if (food.type === 'apple') {
@@ -318,16 +329,23 @@
       const cx = (seg.x + 0.5) * CELL;
       const cy = (seg.y + 0.5) * CELL;
       const frac = i / Math.max(1, segCount - 1); // 0 = head, 1 = tail
-      const r = i === 0 ? 13 : 11 - frac * 4;
-      // rainbow color gradient
-      const hue = (t * 60 + i * 26) % 360;
-      ctx.fillStyle = `hsl(${hue}, 78%, 68%)`;
-      ctx.strokeStyle = `hsl(${hue}, 70%, 45%)`;
-      ctx.lineWidth = 2;
-      const bob = Math.sin(t * 5 - i * 0.6) * 1.4;
+      const r = i === 0 ? 13 : 12 - frac * 4.4;
+      const hue = (t * 55 + i * 24) % 360;
+      // body segment with stripe pattern
+      const grad = ctx.createRadialGradient(cx - 4, cy - 5, 2, cx, cy, r);
+      grad.addColorStop(0, `hsl(${hue}, 86%, 84%)`);
+      grad.addColorStop(1, `hsl(${hue}, 76%, 60%)`);
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = `hsl(${hue}, 65%, 42%)`;
+      ctx.lineWidth = 2.2;
+      const bob = Math.sin(t * 5 - i * 0.6) * 1.5;
       ctx.beginPath();
       ctx.ellipse(cx, cy + bob, r, r * 0.92, 0, 0, Math.PI * 2);
       ctx.fill(); ctx.stroke();
+      // polka-dot stripe
+      ctx.fillStyle = 'rgba(255,255,255,.5)';
+      ctx.beginPath(); ctx.arc(cx, cy + bob - r * 0.35, 2.4 - frac * 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy + bob + r * 0.4, 2.1 - frac * 1.2, 0, Math.PI * 2); ctx.fill();
 
       if (i === 0) {
         // eyes (left/right based on dir - rotate)
