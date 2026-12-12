@@ -98,3 +98,13 @@ Read & saved from:
 - lib/game.js burst() used to expect (parts, x, y, opts) — games called burst(parts, {x, y, ...}).
 - Replaced with options-first dispatcher that also supports legacy position-first form. All games' C.burst now actually emits visible particles.
 - Added shape='line' rendering to drawParticles.
+
+## Cute-Pong — 2026-12-12
+- Ball: candy ball with trail (6 iterations of fading trail along velocity), shine, candy-stripe rotation by ball.spin.
+- Paddles: gradient + shine, AI top (indigo/purple) vs player bottom (pink).
+- Serve: spawnBall() gives ball random x and angle; serveTimer frozen during serve (the killer bug was zeroing velocity in the serve branch — ball stayed frozen).
+- AI: slow reaction (speed 130 + level*28), only tracks when ball.vy<0 AND ball.y < 0.55*H (reaction delay), with occasional phase error.
+- Hit: both sides invalid angle (impact 0.82 rad max) with angle ±55deg.
+- Session score +1 when ball passes AI top; +1 level every 3 points; lives = 3 hearts.
+- Debug hook: window.CUTE._debugPong() exposes { mode, score, best, hearts, level, combo, ball, player, ai } + _debugPongSet(x) for smooth tracking in tests.
+- Fixed: lib/game.js burst() in options-first form broke all existing games' particle emission; replaced with dispatcher supporting both forms. Toast API: CUTE.toast(el, msg, ms).
