@@ -1,0 +1,4 @@
+#hearts{display:inline-flex;gap:2px;font-size:17px}
+#hearts span{color:#ff5a76;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+#hearts span.dim{color:rgba(255,255,255,.28)}
+canvas{display:block}

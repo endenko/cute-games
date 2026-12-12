@@ -47,3 +47,17 @@ Read & saved from:
 - Click detection: canvas rect → canvas coords → grid lookup by (col,row); ignore clicks on back-state tiles only.
 - Debug hook: `window.CUTE._debugMM()` exposes {mode, level, score, moves, pairsLeft, tiles[{pair,state}]}.
 - Headless test: autopilot computes tile rects from shared game.js geometry (pad=60, size=min(960-120,600-104)=496) and clicks matching backs — verified 810 points, 3 stars, mode 'complete'.
+
+## Bubble-Pop — 2026-12-12
+- Bubbles spawn at y = H+30 (off-screen), rise with vy = -(55..125) * (1+lvl*0.12), drift sideways with clamping.
+- Lifetime = type-life scaled by level (max 0.4s visible min); expiry = heart loss + combo reset.
+- Bomb: dark bubble with shine + exclamation; click = heart loss + shake + dark burst.
+- hit test smallest-first on canvas coords; on hit → pop animation burst (scale-down not needed, particles suffice).
+- Fade-in: alpha ramp over first 55px near bottom edge; bumped maxBubbles to 5+lvl (max 13) and spawn interval to 0.78s down for denser engagement.
+- Autopilot test (point clicks via _debugBubble): ~89 pops, 254 score, combo 24, level 7, 3 hearts intact.
+
+## Beat-Catch / Sweet Beat — 2026-12-12 (planned)
+- Targeting: pulsing candy center + expanding/shrinking ring that must align with a tolerance window; tap to score.
+- Input: canvas pointerdown + Space/Enter.
+- 100ms window → Perfect/Good/Miss; combo increases bonus points.
+- See LEARNINGS.md 'rhythm timing game' template for details.
