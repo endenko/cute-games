@@ -1,0 +1,16 @@
+# dependencies (none needed — plain scripts, kept for safety)
+node_modules/
+
+# system files
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*
+
+# editor
+.vscode/
+.idea/
+*.swp
+*.swo
