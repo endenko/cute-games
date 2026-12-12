@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Cute Snake — rắn cầu vồng trong lưới cute!">
+<title>Cute Snake — Classic Arcade</title>
+<link rel="stylesheet" href="../lib/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="frame">
+    <canvas id="game" aria-label="Cute Snake"></canvas>
+
+    <div id="hud">
+      <div class="hud-left">
+        <span class="chip score">🐍 <span id="hud-score">0</span></span>
+        <span class="chip">🏅 <span id="hud-best">0</span></span>
+      </div>
+      <div class="hud-right">
+        <span class="chip">🧩 Màn <span id="hud-level">1</span></span>
+        <span class="chip hearts"><span id="hearts"></span></span>
+        <button id="btn-mute" class="btn-mini">🔊</button>
+        <button id="btn-pause" class="btn-mini">⏸</button>
+      </div>
+    </div>
+
+    <div id="overlay-title" class="overlay show">
+      <div class="overlay-shade"></div>
+      <div class="overlay-content title">
+        <div class="kicker">🌈 ARCADE 🌈</div>
+        <h1 class="title">Cute<br><span class="accent">Snake</span></h1>
+        <p class="subtitle">Rắn cầu vồng ăn ngọt!<br>Mỗi màn sống, tốc độ &amp; rắn tăng dần.</p>
+        <div class="howto">
+          <span><kbd>← → ↑ ↓</kbd>/<kbd>WASD</kbd> di chuyển</span>
+          <span><kbd>Esc</kbd>/<kbd>P</kbd> tạm dừng</span>
+        </div>
+        <button id="btn-start" class="btn-primary">▶ Bắt đầu</button>
+        <p class="tiny">🍎 10 · 🍓 20 · ⭐ 30 · ❤️ +1 tim</p>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="overlay">
+      <div class="overlay-shade"></div>
+      <div class="overlay-content">
+        <div class="trophy">⏸</div>
+        <h1 class="title">Tạm dừng</h1>
+        <button id="btn-resume" class="btn-primary">▶ Tiếp tục</button>
+      </div>
+    </div>
+
+    <div id="overlay-over" class="overlay">
+      <div class="overlay-shade"></div>
+      <div class="overlay-content">
+        <div class="trophy">🌈</div>
+        <h1 class="title">Kết thúc!</h1>
+        <p class="subtitle">Rắn cầu vồng đã ăn ngập nơi nào đó.</p>
+        <div class="stats-box">
+          <div><span id="over-score">0</span><small>điểm</small></div>
+          <div><span id="over-best">0</span><small>kỉ lục</small></div>
+        </div>
+        <button id="btn-retry" class="btn-primary">🔄 Chơi lại</button>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+    <div class="help" id="help">
+      <h3>🌈 Cách chơi</h3>
+      <ul>
+        <li><b>Arrow keys / WASD</b> — rắn chuyển hướng.</li>
+        <li>Ăn <b>🍎</b>/<b>🍓</b>/<b>⭐</b> = điểm. <b>❤️</b> +1 tim (max 3).</li>
+        <li>Đụng tường / thân = mất 1 tim.</li>
+        <li>Mỗi 5 món ăn = màn mới (nhanh hơn).</li>
+      </ul>
+      <button id="btn-how" class="btn-ghost">Đóng</button>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>🐍 Cute Snake</span><span>•</span><span>Rainbow Arcade</span><span>•</span><span>v1.0</span></footer>
+
+<script src="../lib/util.js"></script>
+<script src="../lib/audio.js"></script>
+<script src="../lib/art.js"></script>
+<script src="../lib/game.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

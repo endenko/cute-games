@@ -74,3 +74,13 @@ Read & saved from:
 - Level: +1 every 60 pts (60 * (level-1)); period shrinks to 0.95s minimum.
 - Debug hook: `window.CUTE._debugBeat()` exposes {mode, score, best, lives, level, combo, ringT, period}.
 - Autopilot test (point clicks when err ≤ 15): 528 score at combo ×11, level 9, 3 hearts intact.
+
+## Cute-Snake — 2026-12-12
+- Grid: 30x18 cells, cell 32px, canvas 960x600. Board panel with checkered inner area + vignette.
+- Snake = head+segments, hsl-hue-based rainbow palette, tail wag via sin(t*5 - i*0.6).
+- Food: apple/strawberry/star/heart/bomb weighted. Apple +10 / straw/star +20/30 / heart +1 heart (max 3) / bomb −1 heart.
+- Combo multiplier ×1.15 per streak on non-heart foods.
+- Speed: stepMs 165px→84px floor; each 5 foods → +1 level and stepMs *= 0.9.
+- loseLife: reset snake to center, preserve score/combo, +1 lost heart. Game over at 0 hearts.
+- Autopilot test: direction sampling + body/wall avoidance via _debugSnake body. Verified score 60, 1 heart lost.
+- Swipe input + arrow keys; touch drag for directional changes.
