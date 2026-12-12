@@ -1,18 +1,21 @@
 # 🎀 Cute Games — 5–6 Trò Chơi Dễ Thương
 
-6 trò chơi cute, candy-crush-style, được xây dựng **từ đầu** (JavaScript thuần, Canvas 2D, không framework).
+9 trò chơi cute, candy-crush-style, được xây dựng **từ đầu** (JavaScript thuần, Canvas 2D, không framework).
 Mỗi trò chơi có: đồ họa pixel/cute tự vẽ, level ngẫu nhiên, HUD, hiệu ứng particle, nhạc nền và màn hình chờ.
 
 ## 🕹️ Game List
 
 | # | Trò chơi | Genre | Cơ chế | Level ngẫu nhiên |
 |---|-----------|-------|--------|-----------------|
-| 1 | **🍬 Candy Hop** | Match-3 | Swap & match + cascade | Số màn ↑ khi 7 cặp → target/moves/types ↑ |
-| 2 | **🐰 Bunny Flap** | Endless Flyer | Flappy-style giữa cổng trụ | Mỗi cổng random theo `seed = distance` |
-| 3 | **🍉 Fruit Garden** | Catcher | Lướt giỏ hứng trái ngọt rơi | Spawn rate/speed tăng theo màn |
+| 1 | **🍬 Candy Hop** | Match-3 | Swap & match + cascade | Level ↑ → target/moves/types ↑ |
+| 2 | **🐰 Bunny Flap** | Endless Flyer | Flappy-style giữa cổng trụ | Mỗi cổng ngẫu nhiên theo seed |
+| 3 | **🍉 Fruit Garden** | Catcher | Lướt giỏ hứng trái ngọt | Spawn rate/speed tăng theo màn |
 | 4 | **🍬 Memory Match** | Tile Match | Lật cặp kẹo — hết cặp trước số lượt | Lưới 6→12 cặp theo màn |
-| 5 | **🫧 Bubble Pop** | Tap Pop | Thả vàobong bóng — né Bom | Spawn rate/interval tăng theo màn |
+| 5 | **🫧 Bubble Pop** | Tap Pop | Click bong bóng — né Bom | Spawn rate/interval tăng theo màn |
 | 6 | **🎵 Sweet Beat** | Rhythm Timing | Chạm sát vòng nhịp — PERFECT/GOOD/HIT | Period/tốc độ tăng theo màn |
+| 7 | **🐍 Cute Snake** | Arcade | Rắn cầu vồng ăn snack — combo | Mỗi 5 món ăn → speed ↑ |
+| 8 | **🐱 Cute Runner** | Endless Runner | Mèo bé nhảy qua chướng ngại | Mỗi 8 chướng ngại → speed ↑ |
+| 9 | **🏓 Cute Pong** | Arcade Paddle | Bóng phản lực + AI đối thủ | Mỗi 3 điểm AI nhanh hơn |
 
 ## 📁 Cấu trúc
 
@@ -24,6 +27,9 @@ fruit-garden/       — catcher với weighted fruit types
 memory-match/       — candy memory grid
 bubble-pop/         — tap-pop sweet bubbles
 sweet-beat/         — rhythm timing game
+cute-snake/         — rainbow snake arcade
+cute-runner/        — cute cat jump over obstacles
+cute-pong/          — cute paddle vs AI
 docs/LEARNINGS.md   — ghi chép học được từ GitHub / các game nổi tiếng
 ```
 
