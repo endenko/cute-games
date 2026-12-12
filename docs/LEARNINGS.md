@@ -29,3 +29,12 @@ Read & saved from:
 - Debug hook pattern: `window.CUTE._debugBunny()` returns `{ mode, y, vy, score, best, hearts, towers, distance, towerInfo, speed }` so headless tests can simulate smart-flapping and assert score/lives.
 - Autopilot: flap when below the predicted gap center and falling (`d.y > target - 6 && d.vy > -260`) — reliable but needs many iterations; a blind flap-on-interval test scored 0.
 - Test scripts live in /tmp (`bunny_play2.mjs`, `bunny_state.mjs`) — keep them separate from the game source.
+
+## Fruit-Garden (catcher) — 2026-12-12
+- Canvas aspect: shared frame has aspect-ratio 16/10 → use W=960, H=600, not 900x640 — mismatched ratio clips the basket at the bottom edge (fixed).
+- Catcher loop: `spawnTimer` scaled by level; fruits land at BASKET_Y; catch if overlap window around basket top.
+- Miss streak: catch a fruit → missed=0; ≥2 missed → lose a heart. Bombs: 0 points, lose a heart AND screen shake + toast.
+- Bank of 6 fruit types with point values 1–5 + bomb; weighting weights higher-value fruits lower so they're rare.
+- Toast API in lib: `CUTE.toast(el, msg, ms)` — element first. Error "Cannot create property 'textContent' on string" when called as C.toast('msg').
+- Autopilot: pointer-drag toward nearest falling non-bomb fruit; score 27 in 13s with 3 live hearts.
+- Debug hook: `window.CUTE._debugCatch()` exposes fruit positions; needed by headless tests.

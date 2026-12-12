@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Fruit Garden — hứng những quả ngọt ngẫu nhiên rơi xuống.">
+<title>Fruit Garden — Catch the Fruits</title>
+<link rel="stylesheet" href="../lib/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="frame">
+    <canvas id="game" aria-label="Fruit Garden"></canvas>
+
+    <div id="hud">
+      <div class="hud-left">
+        <span class="chip score">🍉 <span id="hud-score">0</span></span>
+        <span class="chip">🏅 <span id="hud-best">0</span></span>
+        <span class="chip">🧩 Màn <span id="hud-level">1</span></span>
+      </div>
+      <div class="hud-right">
+        <span class="chip hearts"><span id="hearts"></span></span>
+        <button id="btn-mute" class="btn-mini">🔊</button>
+        <button id="btn-pause" class="btn-mini">⏸</button>
+      </div>
+    </div>
+
+    <div id="overlay-title" class="overlay show">
+      <div class="overlay-shade"></div>
+      <div class="overlay-content title">
+        <div class="kicker">🍉 CATCH GAME 🍉</div>
+        <h1 class="title">Fruit<br><span class="accent">Garden</span></h1>
+        <p class="subtitle">Hứng những trái ngọt rơi xuống!<br>Hồi sức với những trái lớn hư &amp; 💣 quy tắc ngẫu nhiên.</p>
+        <div class="howto">
+          <span><kbd>← →</kbd>/<kbd>A D</kbd>/<kbd>👆</kbd> lướt</span>
+          <span><kbd>Esc</kbd>/<kbd>P</kbd> tạm dừng</span>
+        </div>
+        <button id="btn-start" class="btn-primary">▶ Bắt đầu hứng</button>
+        <p class="tiny">🍉 trái ngọt = điểm · 💣 đừng hứng hứng!</p>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="overlay">
+      <div class="overlay-shade"></div>
+      <div class="overlay-content">
+        <div class="trophy">⏸</div>
+        <h1 class="title">Tạm dừng</h1>
+        <button id="btn-resume" class="btn-primary">▶ Hứng tiếp</button>
+      </div>
+    </div>
+
+    <div id="overlay-over" class="overlay">
+      <div class="overlay-shade"></div>
+      <div class="overlay-content">
+        <div class="trophy">🍉</div>
+        <h1 class="title">Vườn héo!</h1>
+        <p class="subtitle">Bạn đã hứng hết những trái ngọt.</p>
+        <div class="stats-box">
+          <div><span id="over-score">0</span><small>điểm</small></div>
+          <div><span id="over-best">0</span><small>kỉ lục</small></div>
+        </div>
+        <button id="btn-retry" class="btn-primary">🔄 Hứng lại</button>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+    <div class="help" id="help">
+      <h3>🍉 Cách chơi</h3>
+      <ul>
+        <li><b>← →</b> / <b>A D</b> / <b>nhấn-kéo chuột</b> để lướt giỏ.</li>
+        <li>Hứng quả ăn được = điểm.</li>
+        <li>Hứng 💣 = mất tim. Bỏ 2 quả = mất tim.</li>
+        <li>Màn chơi mới sau mỗi 10 trái hứng.</li>
+      </ul>
+      <button id="btn-how" class="btn-ghost">Đóng</button>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>🍉 Fruit Garden</span><span>•</span><span>Catch the Falling</span><span>•</span><span>v1.0</span></footer>
+
+<script src="../lib/util.js"></script>
+<script src="../lib/audio.js"></script>
+<script src="../lib/art.js"></script>
+<script src="../lib/game.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
