@@ -84,3 +84,17 @@ Read & saved from:
 - loseLife: reset snake to center, preserve score/combo, +1 lost heart. Game over at 0 hearts.
 - Autopilot test: direction sampling + body/wall avoidance via _debugSnake body. Verified score 60, 1 heart lost.
 - Swipe input + arrow keys; touch drag for directional changes.
+
+## Cute-Runner — 2026-12-12
+- Cat physics: gravity 1900px/s gravity, JUMP_FORCE -760, grounded check at GROUND-26; jump only when grounded.
+- Obstacle types weighted random; spawning with interval = max(0.5, 1.15 - (lvl-1)*0.07) * 0.8..1.2s.
+- Collision: attack rect vs obstacle rect (with small padding); on hit → heart loss + invuln 1.4s + break; passed check o.x + o.w < cat.x - 20 → score+1.
+- Level up every 8 passed obstacles; speed = 260 + min(280, (lvl-1)*34).
+- Intro line-particles for speed lines at level >= 4 (drawn with shape='line'; needs grav:0).
+- Cat sprite: chibi with blush, golden eyes, run feet animation.
+- Autopilot test (predict jump on grounded + upcoming obstacle within window): score 7, hearts 3 intact.
+
+## cute-runner lib/game.js — FIXED (particle burst API)
+- lib/game.js burst() used to expect (parts, x, y, opts) — games called burst(parts, {x, y, ...}).
+- Replaced with options-first dispatcher that also supports legacy position-first form. All games' C.burst now actually emits visible particles.
+- Added shape='line' rendering to drawParticles.
