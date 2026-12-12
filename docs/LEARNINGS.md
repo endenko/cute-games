@@ -1,0 +1,23 @@
+# Game-Making Learnings (from GitHub + industry sources) — 2026-12-12
+
+Read & saved from:
+- mario-style-platformer / chibi32-lib / Piskel / Aseprite / perfectpixel-studio / pixel-studio repos (pixel-art pipelines)
+- drewkeriazes/SnowboardAnywhere issue #367 (game-like client architecture)
+- katsudev22/state-machine-pattern & adamfk/game-fsm-examples (game states)
+- Game Programming Patterns (Nystrom) — Game Loop, State, Observer, Object pool, Component
+- "Game Design Patterns in Endless Mobile Minigames" (diva-portal) — Endless mode + Random level generation + Progressive difficulty
+- r/gamedesign — infinite runner chunk generation with fair limits
+- the-pixel.art — pixel character design (silhouette-first, 1.5-2 head proportions, 2-3 shades per material, one signature detail, negative space, exaggerate)
+- magma.com chibi — 1.5-2 heads tall, eyes wide apart low on face, tiny mouth, skip nose, round head + small body, thick lines flat colors
+- CLIP STUDIO TIPS — chibi drawing: simple hair, strong signature, color harmony, desaturated milky low-saturation colors
+
+## Key takeaways (what we apply)
+1. **Game loop**: input → update → render, fixed timestep (accumulator) for physics; render interpolation; sim separate from view.
+2. **State machine**: title → playing → paused → gameover/win as explicit states with enter/exit; not boolean spaghetti.
+3. **Endless/casual design**: random level chunks from a small set; difficulty ramps with distance/score; "the same player gets similar scores run after run" (randomness sets the course, rules set the difficulty).
+4. **Fairness limits**: random obstacles/gaps always clearable; minimum distance between spawns; speed/difficulty change on schedule, not random.
+5. **Particle/pool discipline**: object pool for particles/spawns, no per-frame allocation in hot paths.
+6. **Pixel character design**: silhouette first; 2-3 shade materials; one signature detail with strongest contrast; negative space; exaggerate big head / stubby body.
+7. **Chibi proportion recipe (1.5-2 heads tall)**: big round head, eyes low and wide, tiny mouth, skip nose, simple hair blob, bright desaturated flat colors, white fur/scarf accents, a single signature accessory (bow/hat).
+8. **Audio**: short synth SFX (jump/coin/boing), tiny arpeggio for win; no music complexity.
+9. **HUD**: score, lives, best score (localStorage); toasts; combos/multipliers reward near-misses.

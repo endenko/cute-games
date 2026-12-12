@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Candy Hop — game match-3 dễ thương kiểu Candy Crush, chấm điểm, đếm số màn chơi.">
+<title>Candy Hop — Match-3 cute</title>
+<link rel="stylesheet" href="../lib/style.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage">
+  <div class="frame">
+    <canvas id="game" aria-label="Candy Hop board"></canvas>
+
+    <div id="hud">
+      <div class="hud-left">
+        <span class="chip score">🍬 <span id="hud-score">0</span></span>
+        <span class="chip">🎯 <span id="hud-target">0</span></span>
+      </div>
+      <div class="hud-center">
+        <span class="chip">🧩 Màn <span id="hud-level">1</span></span>
+      </div>
+      <div class="hud-right">
+        <span class="chip">⏳ <span id="hud-moves">0</span></span>
+        <button id="btn-mute" class="btn-mini">🔊</button>
+        <button id="btn-pause" class="btn-mini">⏸</button>
+      </div>
+    </div>
+
+    <div id="overlay-title" class="overlay show">
+      <div class="overlay-shade"></div>
+      <div class="overlay-content title">
+        <div class="kicker">🍬 CASUAL MATCH-3 🍬</div>
+        <h1 class="title">Candy<br><span class="accent">Hop</span></h1>
+        <p class="subtitle">Kéo đổi kẹo — làm match 3 để ăn điểm.<br>Đạt điểm target khi còn nước đi còn được. Sẽ có rất nhiều màn random!</p>
+        <div class="howto">
+          <span><kbd>←</kbd><kbd>→</kbd> đổi kẹo</span>
+          <span><kbd>Nhấn &amp; kéo</kbd> swap</span>
+          <span><kbd>P</kbd> tạm dừng</span>
+        </div>
+        <button id="btn-start" class="btn-primary">▶ Bắt đầu</button>
+        <p class="tiny">🎯 Điểm target — 🍬 Keo ăn điểm — 🧩 Nhận màn tiếp theo</p>
+      </div>
+    </div>
+
+    <div id="overlay-pause" class="overlay">
+      <div class="overlay-content">
+        <div class="trophy">⏸</div>
+        <h1 class="title">Tạm dừng</h1>
+        <p class="subtitle">Nháy mi 😉 thời gian nghỉ.</p>
+        <button id="btn-resume" class="btn-primary">▶ Tiếp tục</button>
+      </div>
+    </div>
+
+    <div id="overlay-level" class="overlay">
+      <div class="overlay-content">
+        <div class="trophy">🎉</div>
+        <h1 class="title">Màn <span class="accent">xong!</span></h1>
+        <p class="subtitle">Mina ăn hết kẹo thơm ngon!</p>
+        <div class="stats-box">
+          <div><span id="lv-score">0</span><small>điểm</small></div>
+          <div><span id="lv-moves">0</span><small>nước còn</small></div>
+          <div><span id="lv-bonus">+0</span><small>bonus</small></div>
+        </div>
+        <button id="btn-next" class="btn-primary">▶ Màn kế tiếp</button>
+      </div>
+    </div>
+
+    <div id="overlay-over" class="overlay">
+      <div class="overlay-content">
+        <div class="trophy">🍬</div>
+        <h1 class="title">Đã hết<br><span class="accent">nước đi!</span></h1>
+        <p class="subtitle">Mina đã ăn đủ… thử lại màn này?</p>
+        <div class="stats-box">
+          <div><span id="over-score">0</span><small>điểm</small></div>
+          <div><span id="over-level">1</span><small>màn</small></div>
+        </div>
+        <button id="btn-retry" class="btn-primary">🔄 Thử lại</button>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+    <div class="help" id="help">
+      <h3>🍬 Cách chơi</h3>
+      <ul>
+        <li><b>Kéo hoặc click</b> 2 kẹo để đổi chỗ — thành match 3+ ăn điểm.</li>
+        <li><b>Combo</b> liên tiếp khi kẹo rơi xuống tự match → nhân điểm.</li>
+        <li><b>Target</b> điểm phải đạt trước khi hết nước đi.</li>
+        <li>Mỗi màn đều được sinh ngẫu nhiên từ mốc màn — chơi chơi không hoàn thành.</li>
+      </ul>
+      <button id="btn-how" class="btn-ghost">Đóng</button>
+    </div>
+  </div>
+</div>
+<footer class="footer"><span>🍬 Candy Hop</span><span>•</span><span>match-3 dễ thương — màn random</span><span>•</span><span>v1.0</span></footer>
+
+<script src="../lib/util.js"></script>
+<script src="../lib/audio.js"></script>
+<script src="../lib/art.js"></script>
+<script src="../lib/game.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

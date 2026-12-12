@@ -1,0 +1,5 @@
+/* Candy Hop extras */
+.hud-center{display:flex;flex-direction:column;gap:6px;align-items:center}
+#hud-bar{width:200px;height:10px;background:rgba(20,12,44,.55);border-radius:8px;border:1px solid rgba(255,255,255,.22);overflow:hidden}
+#hud-bar .fill{height:100%;background:linear-gradient(90deg,#6ce0a0,#ffd25e);border-radius:8px;transition:width .3s}
+canvas{cursor:pointer;touch-action:none}
