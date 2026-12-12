@@ -21,3 +21,11 @@ Read & saved from:
 7. **Chibi proportion recipe (1.5-2 heads tall)**: big round head, eyes low and wide, tiny mouth, skip nose, simple hair blob, bright desaturated flat colors, white fur/scarf accents, a single signature accessory (bow/hat).
 8. **Audio**: short synth SFX (jump/coin/boing), tiny arpeggio for win; no music complexity.
 9. **HUD**: score, lives, best score (localStorage); toasts; combos/multipliers reward near-misses.
+
+## Bunny-Flap (endless flyer) — 2026-12-12
+- Tower spawner: `rightmost < W + 40` trigger, spawn at `rightmost + 470 + R()*170` — keeps ~3 towers in view without overlap explosion. First attempt spawned from W+40 every frame and stacked 19 towers.
+- Invulnerability grace: on hit → `invuln = 1.6s`, bunny flashes, towers are skipped during invuln (but passing-score detection is NOT skipped). Without grace/gate, repeated per-frame hits drain all hearts in 3 frames.
+- Ground-hit: mark `grounded = true` after loseLife; reset when airborne. Otherwise every frame costs 1 heart (frame-loop drain).
+- Debug hook pattern: `window.CUTE._debugBunny()` returns `{ mode, y, vy, score, best, hearts, towers, distance, towerInfo, speed }` so headless tests can simulate smart-flapping and assert score/lives.
+- Autopilot: flap when below the predicted gap center and falling (`d.y > target - 6 && d.vy > -260`) — reliable but needs many iterations; a blind flap-on-interval test scored 0.
+- Test scripts live in /tmp (`bunny_play2.mjs`, `bunny_state.mjs`) — keep them separate from the game source.
